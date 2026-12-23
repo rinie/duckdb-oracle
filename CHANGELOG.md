@@ -6,7 +6,7 @@
 - Updated ODPI-C from 26.0.0 to 26.1.0, which fixes a reference leak when a statement with bind variables is re-executed internally
 - With DuckDB 2.0.1, `MERGE` accepts several source rows that match the same target row, as in DuckDB 1.x (2.0.0 raised an error); which value ends up in the row is not defined
 - The binary reports its own version: `SELECT extension_version FROM duckdb_extensions() WHERE extension_name = 'oracle'` shows `v2.0.5`
-- Added `test/scratch_release_check.sql`, a script to paste against an Oracle database that ends in one PASS/FAIL table
+- Added `test/scratch_release_check.sql`, a read-only check to paste against an Oracle database that ends in one PASS/FAIL table
 
 ---
 
