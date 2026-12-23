@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.0.5 — DuckDB 2.0.1
+## v2.0.5 (2026-12-23) — DuckDB 2.0.1
 
 - Built for DuckDB 2.0.1
 - Updated ODPI-C from 26.0.0 to 26.1.0, which fixes a reference leak when a statement with bind variables is re-executed internally
