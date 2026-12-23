@@ -1,12 +1,24 @@
 ODPI-C Release notes
 ====================
 
+Version 26.1.0 (November 24, 2026)
+----------------------------------
+
+#)  Added function :func:`dpiConn_setEndUserSecurityContextFromOson()`
+    to set or clear the end user security context on a connection using
+    an OSON payload. This feature requires Oracle Client 23.26.4 or later and
+    Oracle Database 23.26.2 or later
+    (`issue 212 <https://github.com/oracle/odpi/issues/212>`__).
+#)  Eliminated reference leak when internal re-execution takes place with SQL
+    containing bind variables
+    (`issue 213 <https://github.com/oracle/odpi/issues/213>`__).
+
+
 Version 26.0.0 (September 10, 2026)
 -----------------------------------
 
-#)  Moved to a year-based version number system. The python-oracledb major
-    version number will be the two-digit year in which that major version was
-    first released.
+#)  Moved to a year-based version number system. The major version number will
+    now be the two-digit year in which that major version was first released.
 #)  Added functions :func:`dpiConn_getTransactionPriority()` and
     :func:`dpiConn_setTransactionPriority()` and the members
     :member:`dpiCommonCreateParams.transactionPriority` and
@@ -23,7 +35,7 @@ Version 26.0.0 (September 10, 2026)
     and ``edition`` from being specified together.
 #)  Error messages that indicate that the database or client version are too
     old now include the third digit to accommodate the version changes made for
-    Oracle Database 26ai.
+    Oracle AI Database 26ai.
 
 
 Version 6.0.0 (May 4, 2026)
