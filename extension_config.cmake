@@ -3,6 +3,7 @@
 # Extension from this repo
 duckdb_extension_load(oracle
     SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}
+    EXTENSION_VERSION v2.0.5
     LOAD_TESTS
 )
 
