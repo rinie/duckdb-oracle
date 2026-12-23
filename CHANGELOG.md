@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Documentation
+
+- README: new "Installing" section
+
+---
+
 ## v2.0.5 (2026-12-23) — DuckDB 2.0.1
 
 - Built for DuckDB 2.0.1

@@ -7,11 +7,54 @@ A DuckDB extension that attaches Oracle databases, modelled after `duckdb-postgr
 - Oracle Client **19c or newer** (Instant Client or a full Oracle client installation) in your `PATH` / `LD_LIBRARY_PATH` / `DYLD_LIBRARY_PATH`. On Linux and macOS the unversioned `libclntsh.so` / `libclntsh.dylib` symlink must exist in that directory (ODPI-C 26 no longer falls back to the versioned library name)
 - The `oracle.duckdb_extension` binary for your platform
 
+## Installing
+
+The extension is not in DuckDB's extension repositories, so `INSTALL oracle;` on its own does not find it, and `custom_extension_repository` does not work with this repository either. Download the file and install it from disk:
+
+1. Check your DuckDB version and platform:
+
+   ```sql
+   SELECT version();
+   PRAGMA platform;
+   ```
+
+2. Download `oracle.duckdb_extension` from [`extensions/<version>/windows_amd64`](extensions) for **exactly** that version. An extension only loads into the DuckDB version it was built for. Only `windows_amd64` binaries are provided; for other platforms see [Building from source](#building-from-source).
+
+3. Start DuckDB with unsigned extensions allowed, because this extension is not signed by DuckDB. This has to be set at startup and cannot be changed with `SET` in a running session:
+
+   ```bat
+   duckdb -unsigned
+   ```
+
+   In Python:
+
+   ```python
+   con = duckdb.connect(config={"allow_unsigned_extensions": "true"})
+   ```
+
+4. Install the file once, then load it in every session:
+
+   ```sql
+   INSTALL 'C:/path/to/oracle.duckdb_extension';
+   LOAD oracle;
+   ```
+
+   To replace an installed copy with a newer build for the same DuckDB version, use `FORCE INSTALL`. After upgrading DuckDB, download and install the file for the new version.
+
+The Oracle Client (see [Requirements](#requirements)) is needed as soon as you connect.
+
+| Error | Cause |
+|-------|-------|
+| `Failed to download extension "oracle"` | `INSTALL oracle` without the path to the downloaded file |
+| `signature is either missing or invalid and unsigned extensions are disabled` | DuckDB was started without `-unsigned` |
+| `was built specifically for DuckDB version ...` | The file is for another DuckDB version |
+| `DPI-1047: Cannot locate a 64-bit Oracle Client library` | The Oracle Client is not installed or not in your `PATH` |
+
 ## Quick start
 
 ```sql
--- Load the extension
-LOAD 'oracle';
+-- Load the extension (see "Installing"; DuckDB must be started with -unsigned)
+LOAD oracle;
 
 -- Attach an Oracle database (connect string follows Oracle EZConnect syntax)
 ATTACH 'user/password@host:1521/service' AS mydb (TYPE oracle);
